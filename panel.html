@@ -4,19 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panel</title>
-<!-- Przekierowanie ze strony https (schowek skilla na S3) na panel HA pod http.
-     Alexa od ~12.2026 zamienia http na https w adresach otwieranych przez skill;
-     przejście ze strony na stronę nie jest zamieniane (tak jak wpisanie adresu ręcznie). -->
-<meta http-equiv="refresh" content="1;url=http://192.168.0.69:8123/dashboard-alexa/panel">
+<!-- Przekierowanie ze strony https (GitHub Pages: gasiorus.github.io/panel/panel.html) na panel HA pod http.
+     Alexa od 12.2026 zamienia http na https w adresach otwieranych przez skill, a adresy https otwiera
+     we własnym oknie na wierzchu (biała belka u góry). Przejście na http to okno oddaje Silkowi –
+     panel otwiera się pod spodem. Dlatego po przekierowaniu ta strona próbuje sama się zamknąć. -->
 <style>
   html,body{margin:0;height:100%;background:#111;color:#eee;font:32px system-ui,sans-serif}
-  body{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px}
+  body{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;text-align:center}
   a{color:#7dd3fc;font-size:22px}
+  #info{font-size:22px;opacity:.75;max-width:80vw}
 </style>
 </head>
 <body>
-  <div>Otwieram panel…</div>
+  <div id="tytul">Otwieram panel…</div>
+  <div id="info"></div>
   <a href="http://192.168.0.69:8123/dashboard-alexa/panel">jeśli nic się nie dzieje – stuknij tutaj</a>
-  <script>location.replace('http://192.168.0.69:8123/dashboard-alexa/panel');</script>
+  <script>
+    var PANEL = 'http://192.168.0.69:8123/dashboard-alexa/panel';
+    location.href = PANEL;
+    // okno Alexy z tą stroną zostaje na wierzchu, choć panel już jest w Silku – próbujemy je zamknąć
+    function zamknij() {
+      try { window.close(); } catch (e) {}
+      try { if (history.length > 1) history.back(); } catch (e) {}
+    }
+    setTimeout(zamknij, 1500);
+    setTimeout(zamknij, 4000);
+    setTimeout(function () {
+      document.getElementById('tytul').textContent = 'Panel jest już otwarty pod spodem';
+      document.getElementById('info').textContent = 'Zamknij to okno (✕ albo strzałka na białej belce u góry).';
+    }, 4500);
+  </script>
 </body>
 </html>
