@@ -16,23 +16,20 @@
 </style>
 </head>
 <body>
-  <div id="tytul">Otwieram panel…</div>
+  <div id="tytul">Otwieram panel… (v3)</div>
   <div id="info"></div>
   <a href="http://192.168.0.69:8123/dashboard-alexa/panel">jeśli nic się nie dzieje – stuknij tutaj</a>
   <script>
+    // v3: okno Alexy „zamarza” zaraz po oddaniu adresu http Silkowi (timery już się nie wykonują),
+    // więc zamykamy je w tej samej chwili co przejście.
     var PANEL = 'http://192.168.0.69:8123/dashboard-alexa/panel';
     location.href = PANEL;
-    // okno Alexy z tą stroną zostaje na wierzchu, choć panel już jest w Silku – próbujemy je zamknąć
-    function zamknij() {
-      try { window.close(); } catch (e) {}
-      try { if (history.length > 1) history.back(); } catch (e) {}
-    }
-    setTimeout(zamknij, 1500);
-    setTimeout(zamknij, 4000);
+    try { window.close(); } catch (e) {}
+    try { history.go(-1); } catch (e) {}
     setTimeout(function () {
       document.getElementById('tytul').textContent = 'Panel jest już otwarty pod spodem';
-      document.getElementById('info').textContent = 'Zamknij to okno (✕ albo strzałka na białej belce u góry).';
-    }, 4500);
+      document.getElementById('info').textContent = 'Zamknij to okno (✕ na białej belce u góry).';
+    }, 1500);
   </script>
 </body>
 </html>
