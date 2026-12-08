@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel</title>
+<!-- Przekierowanie ze strony https (schowek skilla na S3) na panel HA pod http.
+     Alexa od ~12.2026 zamienia http na https w adresach otwieranych przez skill;
+     przejście ze strony na stronę nie jest zamieniane (tak jak wpisanie adresu ręcznie). -->
+<meta http-equiv="refresh" content="1;url=http://192.168.0.69:8123/dashboard-alexa/panel">
+<style>
+  html,body{margin:0;height:100%;background:#111;color:#eee;font:32px system-ui,sans-serif}
+  body{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px}
+  a{color:#7dd3fc;font-size:22px}
+</style>
+</head>
+<body>
+  <div>Otwieram panel…</div>
+  <a href="http://192.168.0.69:8123/dashboard-alexa/panel">jeśli nic się nie dzieje – stuknij tutaj</a>
+  <script>location.replace('http://192.168.0.69:8123/dashboard-alexa/panel');</script>
+</body>
+</html>
